@@ -1,0 +1,300 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "ba2cd019",
+   "metadata": {},
+   "source": [
+    "### 1. One variable of each type: int, float, bool, str, complex and None. Print each value with type() next to it."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "age:  31 | <class 'int'>\n",
+      "pi:  3.14 | <class 'float'>\n",
+      "is_login:  True | <class 'bool'>\n",
+      "message:  Hii | <class 'str'>\n",
+      "complex_number:  (3+4j) | <class 'complex'>\n",
+      "empty_value:  None | <class 'NoneType'>\n"
+     ]
+    }
+   ],
+   "source": [
+    "age = 31\n",
+    "pi  = 3.14\n",
+    "is_login = True\n",
+    "message = \"Hii\"\n",
+    "complex_number = 3 + 4j\n",
+    "empty_value = None\n",
+    "\n",
+    "print(\"age: \", age, \"|\", type(age))\n",
+    "print(\"pi: \", pi, \"|\", type(pi))\n",
+    "print(\"is_login: \", is_login, \"|\", type(is_login))\n",
+    "print(\"message: \", message, \"|\", type(message))\n",
+    "print(\"complex_number: \", complex_number, \"|\", type(complex_number))\n",
+    "print(\"empty_value: \", empty_value, \"|\", type(empty_value))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "929c2215",
+   "metadata": {},
+   "source": [
+    "### 2. Conversions: int(7.9) and int(-7.9) (show the truncation), float(5), int(\"42\"), float(\"3.5\"), str(100) + \"1\". Explain each result in a markdown cell."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "ee9e20c6",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "int(7.9):  | 7 | <class 'int'>\n",
+      "int(-7.9):  | -7 | <class 'int'>\n",
+      "float(5):  | 5.0 | <class 'float'>\n",
+      "int('42'):  | 42 | <class 'int'>\n",
+      "float('3.5'):  | 3.5 | <class 'float'>\n",
+      "str(100) + '1':  | 1001 | <class 'str'>\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"int(7.9): \",\"|\", int(7.9),\"|\", type(int(7.9)))\n",
+    "print(\"int(-7.9): \",\"|\", int(-7.9),\"|\", type(int(-7.9)))\n",
+    "print(\"float(5): \",\"|\", float(5),\"|\", type(float(5)))\n",
+    "print(\"int('42'): \",\"|\", int(\"42\"),\"|\", type(int(\"42\"))) # Strictly Numberical value as str for conversion otherwise error\n",
+    "print(\"float('3.5'): \",\"|\", float(\"3.5\"),\"|\", type(float(\"3.5\")))\n",
+    "print(\"str(100) + '1': \",\"|\", str(100) + \"1\",\"|\", type(str(100) + \"1\"))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "66f650bf",
+   "metadata": {},
+   "source": [
+    "### Observation:\n",
+    "1. `int(7.9):  | 7 | <class 'int'>` : Here `7.9` is floating point value converted int type and `.9` (decimal part) truncated and it is not rounded to `8.0`\n",
+    "2. `int(-7.9):  | -7 | <class 'int'>` : Here `-7.9` is floating point value converted int type and `.9` (decimal part) truncated and it is not rounded to `-8.0`\n",
+    "3. `float(5):  | 5.0 | <class 'float'>` : Here `5` is int type value converted to floating point value `5.0`\n",
+    "4. `int('42'):  | 42 | <class 'int'>` : Here `'42'` is str type value converted to int type but it is mendatory to have numerical integer type value withing str type for the conversion. \n",
+    "5. `float(\"3.5\"):  | 3.5 | <class 'float'>` : Here `\"3,5\"` is str type value converted yo floating point value but it is mendatory to have numerical floating point value within str type for the conversion.\n",
+    "6. `str(100) + '1':  | 1001 | <class 'str'>` :  Here `str(100) + \"1\"` gives 1001 that is str type value as a result because in `str(100)`, 100 is int type value which is converted to str type then, addition to `\"1\"` will merged two str into one and also, note both addition types are same that's called concatenation."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "87059a11",
+   "metadata": {},
+   "source": [
+    "### 3. A complex number such as 3 + 4j: print its type, and explain in a markdown cell why int() cannot convert it (you may show the error message)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "d70f8968",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "complex number value:  (3+4j) | type of complex number:  <class 'complex'>\n"
+     ]
+    }
+   ],
+   "source": [
+    "complex_number = 3 + 4j\n",
+    "\n",
+    "print(\"complex number value: \", complex_number, \"|\", \"type of complex number: \", type(complex_number))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "ec2d050f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Error: Argument of type \"complex\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\"\n",
+    "#   Type \"complex\" is not assignable to type \"ConvertibleToInt\"\n",
+    "#     \"complex\" is not assignable to \"str\"\n",
+    "#     \"complex\" is incompatible with protocol \"Buffer\"\n",
+    "#       \"__buffer__\" is not present\n",
+    "#     \"complex\" is incompatible with protocol \"SupportsInt\"\n",
+    "#       \"__int__\" is not present\n",
+    "#     \"complex\" is incompatible with protocol \"SupportsIndex\"\n",
+    "#       \"__index__\" is not present\n",
+    "\n",
+    "\n",
+    "# int(complex_number)\n",
+    "\n",
+    "# TypeError: int() argument must be a string, a bytes-like object or a real number, not 'complex'"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ff804ee4",
+   "metadata": {},
+   "source": [
+    "## Observation:\n",
+    "`complex_number` a variable for storing `<class 'complex'>` type value: `3 + 4j` and here we can notice a complex number has two parts one is real number `3` and another part is imaginary `4j` hence, to avoid the ambiguity between the two and real number can be converted but imaginary part is still unknown for conversion."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "07a792e3",
+   "metadata": {},
+   "source": [
+    "### 4. ord() and chr(): print ord(\"A\"), ord(\"a\"), chr(66), chr(98), and the ASCII codes of the first letter of your first name and surname."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "98ec7498",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "ord(\"A\"):  65\n",
+      "ord(\"a\"):  97\n",
+      "chr(66):  B\n",
+      "chr(98):  b\n",
+      "fn initial:  A  -->  65\n",
+      "ln initial:  D  -->  68\n"
+     ]
+    }
+   ],
+   "source": [
+    "print('ord(\"A\"): ', ord(\"A\")) \n",
+    "print('ord(\"a\"): ', ord(\"a\")) \n",
+    "print('chr(66): ', chr(66)) \n",
+    "print('chr(98): ', chr(98)) \n",
+    "\n",
+    "# My name is Arpit Dubey\n",
+    "name = \"Arpit Dubey\"\n",
+    "fn_first_letter = name[0]\n",
+    "ln_first_letter  = name[6]\n",
+    "\n",
+    "print(\"fn initial: \", fn_first_letter, \" --> \", ord(fn_first_letter))\n",
+    "print(\"ln initial: \", ln_first_letter, \" --> \", ord(ln_first_letter))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f3b7d87e",
+   "metadata": {},
+   "source": [
+    "### 5. Truthiness: print bool(0), bool(1), bool(\"\"), bool(\"hello\"), bool(None) and explain the pattern."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "f998aa14",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "bool(0):  False\n",
+      "bool(1):  True\n",
+      "bool(''):  False\n",
+      "bool('hello'):  True\n",
+      "bool(None):  False\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"bool(0): \", bool(0))\n",
+    "print(\"bool(1): \", bool(1))\n",
+    "print(\"bool(''): \", bool(\"\"))\n",
+    "print(\"bool('hello'): \", bool(\"hello\"))\n",
+    "print(\"bool(None): \", bool(None))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5206dd5d",
+   "metadata": {},
+   "source": [
+    "## Observations:\n",
+    "\n",
+    "There are two types of values we can notice first is Truthy values and another one is Falsy values.\n",
+    "\n",
+    "1. Truthy values: `bool(1)`, `bool('hello')` because it have non-zero and non-empty values\n",
+    "2. Falsy va;ues: `bool(0)`, `bool('')`, `bool(None)` because here, it represents zero, empty str or empty text and absence of value."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "929a5a76",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Falsy Values:  False\n",
+      "Truthy Values:  True\n",
+      "Falsy Values:  False\n",
+      "Truthy Values:  True\n",
+      "Falsy Values:  False\n"
+     ]
+    }
+   ],
+   "source": [
+    "v1 = bool(0)\n",
+    "v2 = bool(1)\n",
+    "v3 = bool('')\n",
+    "v4 = bool('hello')\n",
+    "v5 = bool(None)\n",
+    "\n",
+    "list_of_ele = [v1, v2, v3, v4, v5]\n",
+    "\n",
+    "for e in list_of_ele:\n",
+    "    if e == False:\n",
+    "        print(\"Falsy Values: \", e)\n",
+    "    else:\n",
+    "        print(\"Truthy Values: \", e)"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "python-task-1 (3.11.15)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.11.15"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
